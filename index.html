@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Night Terror</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #ff0000;
+    font-family: monospace;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Flicker horror effect */
+@keyframes flicker {
+    0% {opacity: 1;}
+    50% {opacity: 0.85;}
+    100% {opacity: 1;}
+}
+body {
+    animation: flicker 1.5s infinite;
+}
+
+/* Pages */
+.page { display: none; }
+.active { display: block; }
+
+h1, h2 {
+    text-shadow: 0 0 20px red;
+}
+
+button {
+    padding: 12px 25px;
+    background: darkred;
+    border: none;
+    color: white;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Background horror image */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.25;
+}
+
+/* Jump scare full screen */
+#jump {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+}
+
+/* Story */
+#story {
+    padding: 30px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 👻 Background fog image -->
+<img class="bg" src="https://images.unsplash.com/photo-1509248961158-e54f6934749c">
+
+<!-- 🔊 FIXED MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2021/10/28/audio_7c1b0f4c6f.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Sounds -->
+<audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c1f6c4d0a1.mp3"></audio>
+<audio id="scream" src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_7b6f1f80d3.mp3"></audio>
+
+<!-- 😈 PAGE 1 -->
+<div id="page1" class="page active">
+    <h1 style="margin-top:200px;">WELCOME TO THE DARK NIGHT...</h1>
+
+    <img src="https://images.unsplash.com/photo-1608889175123-8ee3622b2b5c" width="250">
+
+    <br>
+    <button onclick="startMusic(); nextPage(2)">Enter If You Dare</button>
+</div>
+
+<!-- 👻 PAGE 2 -->
+<div id="page2" class="page">
+    <h2 style="margin-top:150px;">
+        Hellooo... Do you like to hear a ghost story?
+    </h2>
+
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" width="250">
+
+    <br>
+    <button onclick="nextPage(3)">YES</button>
+    <button disabled style="background-color:gray;">NO</button>
+</div>
+
+<!-- 😱 PAGE 3 -->
+<div id="page3" class="page">
+    <h2>She is behind you...</h2>
+
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" width="300">
+
+    <br>
+    <button onclick="jumpScare()">Next</button>
+</div>
+
+<!-- 💀 Jump scare image -->
+<img id="jump" src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913">
+
+<!-- 🩸 PAGE 4 -->
+<div id="page4" class="page">
+    <h2>THE LAST WARNING</h2>
+
+    <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305" width="250">
+
+    <p id="story"></p>
+</div>
+
+<script>
+
+// 🔊 START MUSIC (IMPORTANT FIX)
+function startMusic(){
+    document.getElementById("bgMusic").play();
+}
+
+// Page change
+function nextPage(num){
+    document.getElementById("clickSound").play();
+
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page"+num).classList.add("active");
+}
+
+// Jump scare
+function jumpScare(){
+    document.getElementById("jump").style.display = "block";
+    document.getElementById("scream").play();
+
+    setTimeout(function(){
+        document.getElementById("jump").style.display = "none";
+        nextPage(4);
+        typeStory();
+    },2000);
+}
+
+// Typing story
+function typeStory(){
+    let text = "It was 3:00 AM... Your eyes opened slowly... The room felt wrong... Too quiet... Suddenly... your phone turned on... A message appeared... 'LOOK BEHIND YOU'... Your breath stopped... You felt someone standing there... Watching... Waiting... DON'T TURN AROUND...";
+    let i = 0;
+
+    function typing(){
+        if(i < text.length){
+            document.getElementById("story").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 35);
+        }
+    }
+    typing();
+}
+
+</script>
+
+</body>
+</html>
